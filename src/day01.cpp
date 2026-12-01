@@ -2,12 +2,12 @@
 #include <iosfwd>
 #include <fstream>
 #include <iostream>
-#include <numeric>
-#include <queue>
+#include <unordered_map>
+#include <vector>
 
 int solve_day01() {
 
-    std::vector<int> threeHighestNumbers;
+    std::unordered_map<int, int> idCounts;
 
     std::ifstream input("inputs/day01.txt");
 
@@ -18,23 +18,37 @@ int solve_day01() {
 
     int number;
 
+    // 421 -> 2
+    // 40 -> 5
+    // 67 -> 8
     while (input >> number) {
-        if (threeHighestNumbers.size() < 3) {
-            threeHighestNumbers.push_back(number);
-        } else {
-            std::sort(threeHighestNumbers.begin(), threeHighestNumbers.end(), std::greater<int>());
-            // sort by largest so largest is at top
-            // if current number > largest number -> add and remove smallest?
-            if (number > threeHighestNumbers[0]) {
-                threeHighestNumbers.pop_back();
-                threeHighestNumbers.push_back(number);
-            }
-        }
+        idCounts[number]++;
+    }
+
+    for (auto i : idCounts)
+        std::cout << i.first << ": " << i.second
+        << std::endl;
+
+    std::vector<std::pair<int, int>> sortedIds;
+
+    for (const auto& [id, count] : idCounts) {
+        sortedIds.emplace_back(id, count);
+    }
+
+    // 67 -> 8
+    // 40 -> 5
+    // 421 -> 2
+    std::sort(sortedIds.begin(), sortedIds.end(), [](const auto& a, const auto& b) {
+        return a.second > b.second;
+    });
+
+    int result{1};
+
+    for (int i = 0; i < 3; i++) {
+        result *= sortedIds[i].first;
     }
 
     input.close();
-
-    int result = std::accumulate(threeHighestNumbers.begin(), threeHighestNumbers.end(), 0);
 
     return result;
 }
