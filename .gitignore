@@ -1,0 +1,11 @@
+build/
+cmake-build-*/
+*.exe
+*.out
+.idea/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+.DS_Store
+Thumbs.db
