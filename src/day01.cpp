@@ -1,11 +1,13 @@
+#include <algorithm>
 #include <iosfwd>
-#include <unordered_map>
 #include <fstream>
 #include <iostream>
+#include <numeric>
+#include <queue>
 
 int solve_day01() {
 
-    std::unordered_map<int, int> threeHighestNumbers;
+    std::vector<int> threeHighestNumbers;
 
     std::ifstream input("inputs/day01.txt");
 
@@ -17,10 +19,22 @@ int solve_day01() {
     int number;
 
     while (input >> number) {
-        std::cout << number << '\n';
+        if (threeHighestNumbers.size() < 3) {
+            threeHighestNumbers.push_back(number);
+        } else {
+            std::sort(threeHighestNumbers.begin(), threeHighestNumbers.end(), std::greater<int>());
+            // sort by largest so largest is at top
+            // if current number > largest number -> add and remove smallest?
+            if (number > threeHighestNumbers[0]) {
+                threeHighestNumbers.pop_back();
+                threeHighestNumbers.push_back(number);
+            }
+        }
     }
 
     input.close();
 
-    return 0;
+    int result = std::accumulate(threeHighestNumbers.begin(), threeHighestNumbers.end(), 0);
+
+    return result;
 }
