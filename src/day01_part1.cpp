@@ -5,7 +5,7 @@
 #include <unordered_map>
 #include <vector>
 
-int solve_day01() {
+int solve_day01_part1() {
 
     std::unordered_map<int, int> idCounts;
 
