@@ -9,22 +9,31 @@ int solve_day02_part1() {
         return 1;
     }
 
-    int distance{};
+    int currentPosition = 0;
+    int totalDistance = 0;
 
     std::string line;
 
     while (input >> line) {
         for (const char color : line) {
-            switch (color) {
-                case 'r': distance += 6; break;
-                case 'o': distance += 1; break;
-                case 'y': distance += 2; break;
-                case 'g': distance += 3; break;
-                case 'b': distance += 4; break;
-                case 'v': distance += 5; break;
+            std::string colors = "roygbv";
+
+            for (int i = 0; i < colors.size(); i++) {
+                if (colors[i] == color) {
+                    int currentIndex = currentPosition % 6;
+                    int steps = (i - currentIndex + 6) % 6;
+
+                    if (steps == 0) {
+                        steps = 6;
+                    }
+
+                    currentPosition += steps;
+                    totalDistance += steps;
+                    break;
+                }
             }
         }
     }
 
-    return distance;
+    return totalDistance;
 }
