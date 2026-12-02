@@ -7,6 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_executable(aoc2026
         src/main.cpp
-        src/day01_part1.cpp
-        src/day1_part2.cpp
+        src/day1/day01_part1.cpp
+        src/day1/day01_part2.cpp
+        src/day2/day02_part1.cpp
 )
