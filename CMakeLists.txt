@@ -10,4 +10,5 @@ add_executable(aoc2026
         src/day1/day01_part1.cpp
         src/day1/day01_part2.cpp
         src/day2/day02_part1.cpp
+        src/day2/day02_part2.cpp
 )
